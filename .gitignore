@@ -3,4 +3,9 @@ dist/
 *.log
 .DS_Store
 .env
+<<<<<<< HEAD
 
+=======
+.history/
+os
+>>>>>>> ce84778 (gitignore: drop stray pasted command, ignore .history/ and os symlink)
