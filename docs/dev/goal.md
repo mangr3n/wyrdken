@@ -103,13 +103,30 @@ implicits proposed by text, audited by felt sense.
   for the framing; the wavefront rule applies: this goal enters at the
   leading edge and earns permanence through the ledger.
 
+## Decisions taken (2026-01-02)
+
+- **Domain**: cogex ecosystem health — confirmed.
+- **Structure**: seeded via semiurgic extraction; parameters trained —
+  confirmed. First skeleton: 4 evidence nodes (`mail_load`,
+  `blocked_load`, `cycle_lag`, `activity`) → target `backlog_trend`
+  (shrinking/stable/growing over ~24h of actionable mail).
+- **Parameter updates**: online Dirichlet — each scored prediction
+  increments the CPT row for its evidence config toward the observed
+  outcome.
+- **Verdicts surface**: `data/predictions.jsonl` (append-only ledger:
+  predictions + resolutions). Surfacing to hearthkeeper board reports
+  is a later promotion, earned by kept/slipped record.
+- **Toolchain**: npm (package-lock canonical; pnpm-lock is vestigial).
+  `.tool-versions` corrected to installed nodejs 22.14.0.
+- **Form**: library + CLI (`src/cli.ts`: observe / evidence / predict /
+  score / status). Service-ification deferred until the loop proves out.
+
 ## Open questions
 
-1. First domain — cogex ecosystem health, or other?
-2. Parameter update rule — simple frequency/Bayesian updating, or
-   something that encodes surprise-weighted learning?
-3. Where do verdicts surface first — ledger file, hearthkeeper board
-   report, dashboard?
-4. Toolchain — npm vs pnpm lockfiles both present; pick one.
-5. Does the CBN stay a standalone service, or become a library the
-   exoskeleton embeds?
+1. Evidence thresholds (band cuts) are seeded guesses — revisit after
+   the first month of observations accumulates.
+2. Should observations also emit cogex-store datoms (hearthstone
+   `cogex.jsonl`) so other tools can query ecosystem state?
+3. Does the CBN stay a standalone service, or become a library the
+   exoskeleton embeds? (Currently: library + CLI; revisit after the
+   loop has a kept/slipped record.)

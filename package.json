@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "A Bayesian Network system for deriving knowledge from probability",
   "main": "dist/index.js",
+  "bin": { "wyrdken": "dist/cli.js" },
   "type": "module",
   "scripts": {
     "test": "vitest",
